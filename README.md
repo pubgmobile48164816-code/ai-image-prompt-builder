@@ -4,7 +4,7 @@ My first GitHub project: a simple web app that helps users build clear prompts f
 
 ## Live demo
 
-Add your GitHub Pages link here after publishing.
+[Open the live AI Image Prompt Builder](https://pubgmobile48164816-code.github.io/ai-image-prompt-builder/).
 
 ## What it does
 
