@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Prompt Builder</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px;
+    font-family: Arial, sans-serif; color: #f5f5f5;
+    background: linear-gradient(135deg, #111827, #312e81);
+  }
+  main {
+    max-width: 640px; margin: 0 auto; padding: 24px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 20px;
+  }
+  h1 { margin: 0 0 8px; font-size: 30px; }
+  p { color: #d1d5db; line-height: 1.5; }
+  label { display: block; margin: 18px 0 6px; font-weight: bold; }
+  input, select, textarea {
+    width: 100%; padding: 13px; border: 0; border-radius: 10px;
+    font-size: 16px; color: #111827; background: #fff;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  button {
+    width: 100%; margin-top: 18px; padding: 14px; border: 0;
+    border-radius: 10px; font-size: 16px; font-weight: bold;
+    color: #111827; background: #facc15; cursor: pointer;
+  }
+  button.secondary { background: #e5e7eb; }
+  #status { min-height: 22px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Image Prompt Builder</h1>
+  <p>Choose a subject, style, lighting and mood. The app builds a clear prompt you can paste into an AI image generator.</p>
+
+  <label for="subject">Subject</label>
+  <input id="subject" placeholder="Example: a futuristic city at sunset">
+
+  <label for="style">Style</label>
+  <select id="style">
+    <option>photorealistic</option>
+    <option>cinematic</option>
+    <option>digital painting</option>
+    <option>anime</option>
+    <option>3D render</option>
+    <option>watercolor</option>
+  </select>
+
+  <label for="lighting">Lighting</label>
+  <select id="lighting">
+    <option>bright daylight</option>
+    <option>golden-hour sunlight</option>
+    <option>soft studio lighting</option>
+    <option>neon night lighting</option>
+    <option>dramatic shadows</option>
+  </select>
+
+  <label for="mood">Mood</label>
+  <select id="mood">
+    <option>cheerful and energetic</option>
+    <option>calm and peaceful</option>
+    <option>dark and mysterious</option>
+    <option>luxurious and stylish</option>
+    <option>futuristic and exciting</option>
+  </select>
+
+  <button onclick="buildPrompt()">Build Prompt</button>
+
+  <label for="result">Your prompt</label>
+  <textarea id="result" readonly placeholder="Your generated prompt will appear here"></textarea>
+
+  <button class="secondary" onclick="copyPrompt()">Copy Prompt</button>
+  <p id="status"></p>
+</main>
+
+<script>
+function buildPrompt() {
+  const subject = document.getElementById('subject').value.trim() || 'a beautiful landscape';
+  const style = document.getElementById('style').value;
+  const lighting = document.getElementById('lighting').value;
+  const mood = document.getElementById('mood').value;
+
+  document.getElementById('result').value =
+    `${subject}, ${style} style, ${lighting}, ${mood} mood, ` +
+    `highly detailed, sharp focus, balanced composition, high quality`;
+  document.getElementById('status').textContent = '';
+}
+
+async function copyPrompt() {
+  const result = document.getElementById('result');
+  if (!result.value) buildPrompt();
+
+  try {
+    await navigator.clipboard.writeText(result.value);
+    document.getElementById('status').textContent = 'Prompt copied.';
+  } catch {
+    result.select();
+    document.getElementById('status').textContent = 'Select the prompt and copy it manually.';
+  }
+}
+</script>
+</body>
+</html>
